@@ -16,13 +16,15 @@ binary distribution** — the source lives privately in [`clashssd/uni-hub`](htt
 
 > The `.exe` is a self-contained Tauri binary — **no installer, no runtime to install**. Just run it.
 
+**What's in this build:** named user theme presets (save any theme under its own name, apply or delete it later), theme action buttons moved to the bottom of Settings, and the full plugin system — install local/marketplace plugins, open them in-app or in a separate window.
+
 ## Verify the download (SHA-256)
 
 Before running, confirm the file is exactly the published build. The expected hash is below and
 matches `SHA256SUMS.txt` in this repo:
 
 ```
-E7015416AFE8953B1D5A1B901AD6F5366548CCBB29585FED7F1B461A7D3DDCAD  uni-hub.exe
+7AA8F5D0DB9230F74D85267DB541C0E8A8F597F9CD97171460A5F8425943CADD  uni-hub.exe
 ```
 
 **PowerShell (Windows):**
@@ -31,7 +33,7 @@ E7015416AFE8953B1D5A1B901AD6F5366548CCBB29585FED7F1B461A7D3DDCAD  uni-hub.exe
 Get-FileHash .\uni-hub.exe -Algorithm SHA256
 ```
 
-The hash it prints must equal `E7015416...D3DDCAD` (case-insensitive). If it doesn't match, the
+The hash it prints must equal `7AA8F5D0...5943CADD` (case-insensitive). If it doesn't match, the
 download was corrupted or tampered with — re-download.
 
 **Linux / macOS:**
@@ -44,7 +46,7 @@ sha256sum uni-hub.exe
 
 Independent malware scan (by hash — no upload needed):
 
-- **[virustotal.com/gui/file/E7015416…DDCAD](https://www.virustotal.com/gui/file/E7015416AFE8953B1D5A1B901AD6F5366548CCBB29585FED7F1B461A7D3DDCAD)**
+- **[virustotal.com/gui/file/7AA8F5D0…5943CADD](https://www.virustotal.com/gui/file/7AA8F5D0DB9230F74D85267DB541C0E8A8F597F9CD97171460A5F8425943CADD)**
 
 Open the link and confirm **0 detections** before running. The binary is a standard Tauri build;
 a clean scan should be the result.
