@@ -1,9 +1,10 @@
-# Uni-Hub — v0.1.2 (Windows x86_64 release · Linux / macOS from source)
+# Uni-Hub — v0.1.2 (Windows x86_64)
 
-**Uni-Hub** is a cross-platform desktop plugin hub built with Tauri + Rust: a home canvas for live
-plugin panels, a full theme system (20 presets), 8 icon packs, custom fonts/icons, a working
-background editor, and fully customizable Mac-style window chrome. This repository is the **public
-binary distribution** — the source lives privately in [`clashssd/uni-hub`](https://github.com/clashssd/uni-hub).
+**Uni-Hub** is a desktop plugin hub built with Tauri + Rust: a home canvas for live plugin panels,
+a full theme system (20 presets), 8 icon packs, custom fonts/icons, a working background editor,
+and fully customizable Mac-style window chrome. Currently available for **Windows x86_64** —
+Linux and macOS builds are on the roadmap. This repository is the **public binary distribution**
+— the source lives privately in [`clashssd/uni-hub`](https://github.com/clashssd/uni-hub).
 
 ## Download
 
@@ -36,12 +37,6 @@ Get-FileHash .\uni-hub.exe -Algorithm SHA256
 The hash it prints must equal `7BE6F1A8...6B1E4227` (case-insensitive). If it doesn't match, the
 download was corrupted or tampered with — re-download.
 
-**Linux / macOS:**
-
-```bash
-sha256sum uni-hub.exe
-```
-
 ## VirusTotal scan
 
 Independent malware scan (by hash — no upload needed):
@@ -53,11 +48,7 @@ a clean scan should be the result.
 
 ## Install / run
 
-The public release today is the **Windows x86_64** `.exe`. Linux and macOS builds are in the
-private source repo and not yet published here — the instructions below cover both "installing /
-running the app" and "making a plugin render inside its window" for each OS.
-
-### Windows (the shipped binary)
+Windows 10 / 11, x86_64.
 
 1. Download `uni-hub.exe` from the release above.
 2. Verify the SHA-256 (step above).
@@ -68,34 +59,6 @@ running the app" and "making a plugin render inside its window" for each OS.
 > **WebView2:** bundled with Windows 11. On Windows 10, install the
 > [Evergreen WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) if
 > the window is blank.
-
-### Linux
-
-The Tauri build is cross-platform (Rust + vanilla JS, no front-end build step). No prebuilt Linux
-binary is published in this repo yet — build from source:
-
-```bash
-# 1. Toolchain (Tauri v2 prerequisites)
-sudo apt install libwebkit2gtk-4.0-dev build-essential curl wget file \
-     libssl-dev libayatana-appindicator3-dev librsvg2-dev   # Debian/Ubuntu
-# macOS: brew install webkit2gtk   (or just `cargo build`; see below)
-
-# 2. Clone the private source (binary-only repo above has no source)
-git clone git@github.com:clashssd/uni-hub.git && cd uni-hub
-
-# 3. Build a release binary for your arch
-cd src-tauri && cargo build --release
-# binary: target/release/uni-hub
-```
-
-- **Data dir:** `~/.local/share/uni-hub` (plugins under `~/.local/share/uni-hub/plugins/<id>`).
-- **Plugin runtimes:** a Python plugin backend is spawned with `python3` on PATH — install
-  `python3` + `pip` (and the plugin's deps, e.g. `fastapi`, `uvicorn`).
-- **Sandbox / AppArmor:** a Tauri webview may be blocked by a restrictive AppArmor profile; if the
-  window stays blank on a locked-down desktop, allow `unconfined` webview access.
-- **macOS:** same source; `cargo build --release` → `target/release/uni-hub`. First launch is
-  unsigned — Gatekeeper will prompt; approve it (or `xattr -d com.apple.quarantine target/release/uni-hub`).
-  Data dir on macOS is also `~/.local/share/uni-hub`.
 
 ## How a plugin renders inside the hub window
 
@@ -128,9 +91,9 @@ in the UI tells you a plugin left running will keep working.
 | `go` | `go main.go` | `go` on PATH |
 | custom | `sh -c "<entry>"` / `cmd /C` | shell |
 
-> Cross-OS note: the in-app `http://127.0.0.1` render path is identical on Windows / Linux /
-> macOS. Only the **data dir** and **plugin runtime availability** (`python3`, `node`, `go`)
-> differ — see the platform bullets above.
+> On Windows, a Python plugin's backend is spawned with `python3` on `PATH` — install
+> Python 3 with the "Add python.exe to PATH" option checked, plus the plugin's deps
+> (`pip install fastapi uvicorn`).
 
 ## System requirements
 
