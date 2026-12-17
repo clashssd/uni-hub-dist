@@ -2,8 +2,8 @@
 
 **Uni-Hub** is a desktop plugin hub built with Tauri + Rust: a home canvas for live plugin panels,
 a full theme system (20 presets), 8 icon packs, custom fonts/icons, a working background editor,
-and fully customizable Mac-style window chrome. Currently available for **Windows x86_64** —
-Linux and macOS builds are on the roadmap. This repository is the **public binary distribution**
+and fully customizable Mac-style window chrome. Available for **Windows x86_64** —
+this is the supported platform. This repository is the **public binary distribution**
 — the source lives privately in [`clashssd/uni-hub`](https://github.com/clashssd/uni-hub).
 
 ## Download
