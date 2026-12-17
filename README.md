@@ -1,4 +1,4 @@
-# Uni-Hub — v0.1.0 (Windows x86_64)
+# Uni-Hub — v0.1.2 (Windows x86_64)
 
 **Uni-Hub** is a cross-platform desktop plugin hub built with Tauri + Rust: a home canvas for live
 plugin panels, a full theme system (20 presets), 8 icon packs, custom fonts/icons, a working
@@ -9,14 +9,14 @@ binary distribution** — the source lives privately in [`clashssd/uni-hub`](htt
 
 | | |
 |---|---|
-| **Latest release** | [v0.1.0](https://github.com/clashssd/uni-hub-dist/releases/tag/v0.1.0) — `uni-hub.exe` |
-| **Direct download** | [uni-hub.exe](https://github.com/clashssd/uni-hub-dist/releases/download/v0.1.0/uni-hub.exe) |
+| **Latest release** | [v0.1.2](https://github.com/clashssd/uni-hub-dist/releases/tag/v0.1.2) — `uni-hub.exe` |
+| **Direct download** | [uni-hub.exe](https://github.com/clashssd/uni-hub-dist/releases/download/v0.1.2/uni-hub.exe) |
 | **Project site** | [clashssd.github.io/uni-hub.github.io](https://clashssd.github.io/uni-hub.github.io/) |
 | **Marketplace catalog** | [uni-hub-catalog](https://github.com/clashssd/uni-hub-catalog) |
 
 > The `.exe` is a self-contained Tauri binary — **no installer, no runtime to install**. Just run it.
 
-**What's in this build:** named user theme presets (save any theme under its own name, apply or delete it later), theme action buttons moved to the bottom of Settings, and the full plugin system — install local/marketplace plugins, open them in-app or in a separate window.
+**What's in this build:** in-app plugin rendering now works — plugin UIs load directly from each plugin's own live backend over `http://127.0.0.1` (with a `plugin://` scheme fallback), so the full plugin view and home mini-panels show the plugin interface instead of a black box; plugin backends keep running in the background after the hub is closed (with a notice in the UI); right-click on a plugin to enable/disable/uninstall; named user theme presets, theme action buttons in Settings, and the full plugin system — install local/marketplace plugins, open them in-app or in a separate window.
 
 ## Verify the download (SHA-256)
 
@@ -24,7 +24,7 @@ Before running, confirm the file is exactly the published build. The expected ha
 matches `SHA256SUMS.txt` in this repo:
 
 ```
-7AA8F5D0DB9230F74D85267DB541C0E8A8F597F9CD97171460A5F8425943CADD  uni-hub.exe
+7BE6F1A83526E3C99D44256FBA5F61F1140517A30DD93AED09D28C7F6B1E4227  uni-hub.exe
 ```
 
 **PowerShell (Windows):**
@@ -33,7 +33,7 @@ matches `SHA256SUMS.txt` in this repo:
 Get-FileHash .\uni-hub.exe -Algorithm SHA256
 ```
 
-The hash it prints must equal `7AA8F5D0...5943CADD` (case-insensitive). If it doesn't match, the
+The hash it prints must equal `7BE6F1A8...6B1E4227` (case-insensitive). If it doesn't match, the
 download was corrupted or tampered with — re-download.
 
 **Linux / macOS:**
@@ -46,7 +46,7 @@ sha256sum uni-hub.exe
 
 Independent malware scan (by hash — no upload needed):
 
-- **[virustotal.com/gui/file/7AA8F5D0…5943CADD](https://www.virustotal.com/gui/file/7AA8F5D0DB9230F74D85267DB541C0E8A8F597F9CD97171460A5F8425943CADD)**
+- **[virustotal.com/gui/file/7BE6F1A8…6B1E4227](https://www.virustotal.com/gui/file/7BE6F1A83526E3C99D44256FBA5F61F1140517A30DD93AED09D28C7F6B1E4227)**
 
 Open the link and confirm **0 detections** before running. The binary is a standard Tauri build;
 a clean scan should be the result.
